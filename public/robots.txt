@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://26-gl-eff-bid.softwarelink.net/sitemap.xml

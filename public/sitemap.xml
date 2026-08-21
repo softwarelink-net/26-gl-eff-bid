@@ -1,15 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd">
+
+  <!-- 站点首页（唯一含 image:image） -->
   <url>
     <loc>https://26-gl-eff-bid.softwarelink.net/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-08-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://26-gl-eff-bid.softwarelink.net/dashboard-preview.png</image:loc>
+      <image:title>古蔺县行政审批局乡镇（街道）便民服务中心行政效能监控系统集成服务控制台预览</image:title>
+      <image:caption>古蔺县行政效能监控系统驾驶舱演示：乡镇热力分布、办件 SLA 红黄牌预警、AI 巡检督办与网点效能画像（项目编号 N5105252026000225）</image:caption>
+    </image:image>
   </url>
+
+  <!-- 招标公告（核心 SEO 落地页） -->
   <url>
     <loc>https://26-gl-eff-bid.softwarelink.net/tender</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-08-21</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
+
+  <!-- 登录入口 -->
+  <url>
+    <loc>https://26-gl-eff-bid.softwarelink.net/login</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 办件全生命周期与 SLA 红黄牌预警台账 -->
+  <url>
+    <loc>https://26-gl-eff-bid.softwarelink.net/monitor</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- AI 智能巡检与作风异常督办 -->
+  <url>
+    <loc>https://26-gl-eff-bid.softwarelink.net/inspection</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- 乡镇网点效能多维考核与红黑榜 -->
+  <url>
+    <loc>https://26-gl-eff-bid.softwarelink.net/ranking</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- 系统总控与信创合规审计 -->
+  <url>
+    <loc>https://26-gl-eff-bid.softwarelink.net/system</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
 </urlset>

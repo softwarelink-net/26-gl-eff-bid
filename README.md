@@ -12,7 +12,6 @@
 ### 环境要求
 - Node.js >= 18.0.0
 - npm >= 9.0.0 或 pnpm >= 8.0.0
-- Cloudflare Wrangler CLI >= 3.0.0
 
 ### 安装依赖
 ```bash
@@ -24,28 +23,13 @@ npm install
 # 生成 SQLite 种子库与 sql.js WASM（首次或 schema 变更后）
 npm run build:sqlite
 
-# 启动本地前端开发服务（浏览器 sql.js 直连 public/26-gl-eff-bid.sqlite）
+# 启动本地前端开发服务
 npm run dev
-
-# 启动 Cloudflare Worker 本地模拟（静态 + R2 SQLite PUT 回写）
-npm run preview:worker
 ```
 
-### 架构说明
-- **Worker（allworld）**：仅负责静态资源托管与 `26-gl-eff-bid.sqlite` 的 GET/PUT 回写 R2，不再提供 `/api/*` 业务接口。
-- **浏览器 sql.js**：登录、办件监控、巡检督办、排行榜、系统配置等业务均在客户端用 SQLite 查询完成。
-- **R2 SQLite**：`public/26-gl-eff-bid.sqlite` 构建时打入 `dist/`，线上由 Worker 代理读写 `26-gl-eff-bid-assets` 桶内同名对象。
-
-### 生产构建与部署到 Cloudflare
+### 生产构建
 ```bash
-# 1. 构建（含 SQLite + 前端打包）
 npm run build
-
-# 2. 部署共享 Cloudflare Worker (allworld)
-npm run deploy:worker
-
-# 3. 同步 dist/ 至 R2（含 .sqlite 与 sql-wasm）
-npm run upload:r2
 ```
 
 ### 常用脚本一览
@@ -84,12 +68,9 @@ npm run upload:r2
 │   ├── views/
 │   ├── App.vue
 │   └── main.ts
-├── worker/
-│   └── index.ts                  # 静态托管 + SQLite PUT
 ├── schema.sql
 ├── scripts/
 │   └── build-sqlite.mjs
-├── wrangler.toml
 ├── package.json
 └── README.md
 ```
@@ -131,7 +112,7 @@ N5105252026000225
 ## 免责声明
 
 1. **数据来源与合规性**：本系统展示的所有招标信息、项目背景及采购需求均来源于公开招投标平台（如中国招标投标公共服务平台、中国建设银行龙集采平台等）。系统仅用于技术方案演示、架构原型验证与演示搭建，不涉及任何商业非法抓取或数据篡改。
-2. **技术实现路径**：本系统前端基于 Vue 3 + Tailwind CSS 构建，业务数据在浏览器通过 sql.js 读写 R2 托管的 SQLite 文件，Worker 仅提供静态资源与数据库回写，完整符合分布式高可用与银企对接安全标准。
+2. **技术实现路径**：本系统前端基于 Vue 3 + Tailwind CSS 构建，业务数据在浏览器通过 sql.js 读写 SQLite 文件，完整符合分布式高可用与银企对接安全标准。
 3. **保密承诺**：开发团队严格遵守保密义务，系统内示例数据均经过伪化脱敏处理（Anonymized），不包含真实患者医疗健康信息（PHI）或建行敏感金融交易数据。
 4. **知识产权与巧合声明**：本系统中涉及的商标、机构名称（中国建设银行、川北医学院附属医院等）归各自合法持有人所有。演示代码与系统架构若与实际投产系统存在相似之处，纯属技术通用设计之巧合。
 5. **免责条款**：本演示系统不具备实际金融扣款功能，不承担因非授权使用、不可抗力或第三方平台接口变更所导致的任何法律责任与经济损失。

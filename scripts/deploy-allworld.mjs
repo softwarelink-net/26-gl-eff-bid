@@ -31,6 +31,8 @@ const mime = {
   '.map': 'application/json',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
+  '.sqlite': 'application/x-sqlite3',
+  '.wasm': 'application/wasm',
 }
 
 function walk(dir, out = []) {

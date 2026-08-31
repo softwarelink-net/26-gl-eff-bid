@@ -7,13 +7,11 @@
   "scripts": {
     "dev": "vite",
     "dev:worker": "wrangler dev",
-    "build": "vue-tsc --noEmit && vite build",
+    "build:sqlite": "node scripts/build-sqlite.mjs",
+    "build": "npm run build:sqlite && vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "preview:worker": "npm run build && wrangler dev",
     "lint": "eslint . --fix",
-    "db:migrate": "wrangler d1 execute Allworld --local --file=./schema.sql",
-    "db:seed": "wrangler d1 execute Allworld --local --file=./schema.sql",
-    "db:migrate:remote": "wrangler d1 execute Allworld --remote --file=./schema.sql",
     "deploy": "npm run build && wrangler deploy && node scripts/deploy-allworld.mjs 26-gl-eff-bid",
     "deploy:worker": "npm run build && wrangler deploy",
     "upload:r2": "node scripts/deploy-allworld.mjs 26-gl-eff-bid",
@@ -26,6 +24,7 @@
     "echarts": "^5.6.0",
     "pinia": "^3.0.3",
     "pinia-plugin-persistedstate": "^4.4.1",
+    "sql.js": "^1.14.2",
     "vue": "^3.5.18",
     "vue-router": "^4.5.1"
   },

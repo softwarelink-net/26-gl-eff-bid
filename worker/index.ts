@@ -1,12 +1,12 @@
 /**
  * Cloudflare Worker — allworld
- * 多站点 R2 静态托管 + 26-gl-eff-bid (D1 Allworld / R2 26-gl-eff-bid-assets / ASSETS) 主机分流
+ * 多站点 R2 静态托管 + 26-gl-eff-bid（浏览器 sql.js + R2 SQLite / ASSETS 静态）
  */
 import type { Env } from './lib'
 import { json } from './lib'
-import { handleApi } from './router'
 
 const PROJECT_SLUG = '26-gl-eff-bid'
+const SQLITE_FILE = '26-gl-eff-bid.sqlite'
 
 function siteIdFromHost(hostname: string, rootDomain: string) {
   const host = hostname.toLowerCase()
@@ -46,7 +46,8 @@ function contentTypeFor(path: string) {
     ico: 'image/x-icon',
     txt: 'text/plain; charset=utf-8',
     map: 'application/json',
-    xml: 'application/xml; charset=utf-8',
+    sqlite: 'application/x-sqlite3',
+    wasm: 'application/wasm',
     woff: 'font/woff',
     woff2: 'font/woff2',
   }
@@ -155,19 +156,37 @@ async function serveProjectStorage(request: Request, env: Env) {
   return null
 }
 
+async function handleSqlitePersistence(request: Request, env: Env) {
+  const url = new URL(request.url)
+  const sqlitePath = `/${SQLITE_FILE}`
+  if (url.pathname !== sqlitePath) return null
+
+  if (request.method === 'PUT' && env.STORAGE) {
+    await env.STORAGE.put(SQLITE_FILE, request.body, {
+      httpMetadata: { contentType: 'application/x-sqlite3' },
+    })
+    return new Response(null, { status: 204 })
+  }
+
+  if (request.method === 'GET' && env.STORAGE) {
+    const obj = await env.STORAGE.get(SQLITE_FILE)
+    if (!obj) return null
+    return new Response(obj.body, {
+      headers: { 'Content-Type': 'application/x-sqlite3', 'Cache-Control': 'no-store' },
+    })
+  }
+
+  return null
+}
+
 export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url)
 
     if (isProjectHost(url.hostname, env)) {
-      if (url.pathname.startsWith('/api/')) {
-        try {
-          return await handleApi(request, env)
-        } catch (err) {
-          const message = err instanceof Error ? err.message : 'Internal error'
-          return json({ success: false, error: message }, 500)
-        }
-      }
+      const sqliteRes = await handleSqlitePersistence(request, env)
+      if (sqliteRes) return sqliteRes
+
       if (env.ASSETS) {
         return env.ASSETS.fetch(request)
       }

@@ -1,5 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
+import { verifyJwt } from '@/db/auth-token'
+import { setSessionUser } from '@/db/session'
 import { loginApi } from '@/composables/useApi'
 import { ROLE_LABELS, type AuthUser, type Role } from '@/types'
 
@@ -26,6 +28,7 @@ export const useAuthStore = defineStore(
       const res = await loginApi(username, password)
       token.value = res.token
       user.value = res.user
+      setSessionUser(res.user)
       localStorage.setItem(TOKEN_KEY, res.token)
       return res.user
     }
@@ -33,12 +36,24 @@ export const useAuthStore = defineStore(
     function logout() {
       token.value = ''
       user.value = null
+      setSessionUser(null)
       localStorage.removeItem(TOKEN_KEY)
+    }
+
+    async function restoreSession() {
+      if (!token.value) return
+      const payload = await verifyJwt(token.value)
+      if (payload) {
+        user.value = payload
+        setSessionUser(payload)
+      } else {
+        logout()
+      }
     }
 
     if (token.value) localStorage.setItem(TOKEN_KEY, token.value)
 
-    return { token, user, isAuthenticated, role, roleLabel, displayName, hasRole, login, logout }
+    return { token, user, isAuthenticated, role, roleLabel, displayName, hasRole, login, logout, restoreSession }
   },
   { persist: true },
 )

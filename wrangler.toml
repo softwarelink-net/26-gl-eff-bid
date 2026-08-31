@@ -32,12 +32,6 @@ run_worker_first = true
 enabled = true
 head_sampling_rate = 1
 
-[[d1_databases]]
-binding = "Allworld"
-database_name = "Allworld"
-database_id = "502e9e5d-e221-480c-a2a8-20c618fe7688"
-migrations_dir = "migrations"
-
 [[r2_buckets]]
 binding = "STORAGE"
 bucket_name = "26-gl-eff-bid-assets"
